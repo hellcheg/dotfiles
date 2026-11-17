@@ -79,7 +79,8 @@
 **/sqlit-tui/history*
 **/sqlit-tui/*.db
 **/sqlit-tui/sessions/
-**/.local/share/posting/
+**/.local/share/posting/*
+!**/.local/share/posting/themes/
 **/.local/share/sqlit-tui/
 
 # ==========================================
