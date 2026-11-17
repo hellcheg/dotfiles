@@ -1,0 +1,90 @@
+# ==========================================
+# Общее и система
+# ==========================================
+.DS_Store
+*.log
+*.bak
+*.swp
+*.swo
+*~
+**/.cache/
+**/.local/share/Trash/
+
+# ==========================================
+# Fish + Fisher
+# ==========================================
+# Универсальные переменные и локальная история/состояние
+**/fish/fish_variables
+**/fish/fish_history
+
+# Игнорируем скачанные файлы плагинов, но ОСТАВЛЯЕМ fish_plugins и сам fisher.
+# Важно: в git нельзя раз-игнорировать файл внутри полностью проигнорированной папки,
+# поэтому игнорируем содержимое через /*, а не саму папку.
+**/fish/functions/*
+!**/fish/functions/fisher.fish
+# Раскомментируй и добавь свои функции, если они есть:
+# !**/fish/functions/my_custom_func.fish
+
+**/fish/conf.d/*
+# Раскомментируй, если хранишь свои конфиги в conf.d:
+# !**/fish/conf.d/custom.fish
+
+**/fish/completions/*
+!**/fish/completions/fisher.fish
+
+# ==========================================
+# Neovim (LazyVim)
+# ==========================================
+# Локальные снэпшоты, бэкапы и состояния
+**/nvim/lazy-lock.json
+**/nvim/.neoconf.json
+**/nvim/plugin/packer_compiled.lua
+**/nvim/spell/*.add.spl
+
+# Если случайно закинешь в пакет папку .local/share/nvim или .local/state/nvim
+**/.local/share/nvim/
+**/.local/state/nvim/
+
+# ==========================================
+# Lazygit / Lazydocker / K9s
+# ==========================================
+**/lazygit/state.yml
+**/lazydocker/state.yml
+**/k9s/clusters/
+**/k9s/benchmarks/
+**/k9s/screen-dumps/
+**/k9s/*.log
+**/.local/state/k9s/
+
+# ==========================================
+# Yazi
+# ==========================================
+**/yazi/cache/
+**/yazi/state/
+**/.local/state/yazi/
+
+# ==========================================
+# Btop / Bat
+# ==========================================
+**/btop/btop.log
+**/bat/cache/
+**/.cache/bat/
+
+# ==========================================
+# Posting / SQLit-tui
+# ==========================================
+**/posting/history/
+**/posting/.env
+**/posting/*.db
+**/sqlit-tui/history*
+**/sqlit-tui/*.db
+**/sqlit-tui/sessions/
+**/.local/share/posting/
+**/.local/share/sqlit-tui/
+
+# ==========================================
+# Kitty / Fuzzel / Niri
+# ==========================================
+**/kitty/sessions/
+**/kitty/*.sock
+
