@@ -89,3 +89,12 @@
 **/kitty/sessions/
 **/kitty/*.sock
 
+# DankMaterialShell (игнорируем всё внутри папки, кроме нужных конфигов)
+dms/.config/dms/*
+!dms/.config/dms/settings.json
+!dms/.config/dms/clsettings.json
+!dms/.config/dms/plugin_settings.json
+!dms/.config/dms/plugins.lock.json
+!dms/.config/dms/config.d/
+!dms/.config/dms/themes/
+
