@@ -88,6 +88,8 @@
 # ==========================================
 **/kitty/sessions/
 **/kitty/*.sock
+**/niri/dms/outputs.kdl
+**/niri/dms/cursor.kdl
 
 # DankMaterialShell (игнорируем всё внутри папки, кроме нужных конфигов)
 dms/.config/dms/*
