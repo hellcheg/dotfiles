@@ -3,5 +3,5 @@ if status is-interactive
 end
 
 fish_config theme choose catppuccin-macchiato
-alias cat="batcat"
+alias cat="bat"
 alias ls="eza"

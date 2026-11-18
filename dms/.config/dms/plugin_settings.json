@@ -1,0 +1,15 @@
+{
+  "simpleAudioControl": {
+    "enabled": true,
+    "showSpeaker": true,
+    "showSpeakerValue": true,
+    "showMic": true,
+    "showMicValue": true
+  },
+  "dankAsusControlCenter": {
+    "enabled": true,
+    "showBatteryIcon": true,
+    "colorPerfRole": "primary",
+    "useThemeColors": true
+  }
+}
