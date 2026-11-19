@@ -651,7 +651,7 @@ binds {
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
-    // Mod+Shift+V { spawn "~/.config/custom_scripts/fuzzel-video-smart.sh"; }
+    Mod+Shift+V { spawn "~/.config/scripts/videos.sh"; }
 
     Mod+B { spawn "kitty" "--app-id=tui-float" "bluetui"; }
     Mod+Escape { spawn "kitty" "--app-id=tui-float" "btop"; }
