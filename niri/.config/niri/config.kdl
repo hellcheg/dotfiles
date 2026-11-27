@@ -335,7 +335,6 @@ window-rule {
     match app-id=r#"^org\.gnome\.World\.Secrets$"#
 
     block-out-from "screen-capture"
-    open-floating true
 
     // Use this instead if you want them visible on third-party screenshot tools.
     // block-out-from "screencast"
@@ -655,6 +654,8 @@ binds {
 
     Mod+B { spawn "kitty" "--app-id=tui-float" "bluetui"; }
     Mod+Escape { spawn "kitty" "--app-id=tui-float" "btop"; }
+
+    Mod+P { spawn "keepassxc"; }
 }
 
 gestures {
