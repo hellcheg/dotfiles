@@ -30,10 +30,10 @@
       "cursorHideTimeout": 0
     }
   },
-  "acMonitorTimeout": 300,
-  "acLockTimeout": 60,
-  "acSuspendTimeout": 600,
-  "acPostLockMonitorTimeout": 600,
+  "acMonitorTimeout": 900,
+  "acLockTimeout": 300,
+  "acSuspendTimeout": 0,
+  "acPostLockMonitorTimeout": 0,
   "osdPowerProfileEnabled": true,
   "displayProfileAutoSelect": true,
   "barConfigs": [
@@ -50,7 +50,21 @@
         {
           "id": "workspaceSwitcher",
           "enabled": true,
-          "showWorkspaceIndex": true
+          "showWorkspaceIndex": true,
+          "workspaceIndicatorCompact": false,
+          "workspaceIndicatorRoundness": -1,
+          "showWorkspaceApps": true,
+          "maxWorkspaceIcons": 10,
+          "workspaceAppIconSizeOffset": 6,
+          "showOccupiedWorkspacesOnly": false,
+          "showWorkspaceName": false,
+          "workspaceFocusedBorderEnabled": false,
+          "showWorkspacePadding": false,
+          "workspacePaddingCount": 4,
+          "groupWorkspaceApps": true,
+          "workspaceActiveAppHighlightEnabled": false,
+          "workspaceUnfocusedAppsFullOpacity": false,
+          "workspaceFollowFocus": false
         },
         "focusedWindow"
       ],
@@ -81,17 +95,42 @@
         },
         {
           "id": "clipboard",
-          "enabled": false
+          "enabled": true
         },
-        "cpuUsage",
-        "memUsage",
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
+        },
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
+        },
         {
           "id": "battery",
           "enabled": true,
           "showBatteryPercentOnlyOnBattery": false,
           "showBatteryTime": false,
           "showBatteryPowerCharging": false,
-          "batteryStyle": "icon"
+          "batteryStyle": "icon",
+          "batteryDirection": "vertical"
         },
         "notificationButton",
         {
@@ -117,7 +156,7 @@
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
       "widgetPadding": 8,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
@@ -171,7 +210,7 @@
       "trigger": "qrg"
     }
   },
-  "configVersion": 42,
+  "configVersion": 52,
   "radiusStrength": 38,
   "dockConfigs": [
     {
@@ -191,6 +230,7 @@
       "spacing": 8,
       "itemSpacing": 8,
       "margin": 0,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
@@ -198,10 +238,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -610,7 +652,31 @@
     {
       "id": "sysmon",
       "w": 2,
-      "h": 1
+      "h": 1,
+      "instanceId": "sysmon-3",
+      "config": {
+        "layout": "bars",
+        "style": "icon",
+        "metrics": [
+          {
+            "device": "cpu",
+            "vals": [
+              "usage",
+              "temp"
+            ],
+            "graph": false,
+            "on": true
+          },
+          {
+            "device": "memory",
+            "vals": [
+              "used"
+            ],
+            "graph": false,
+            "on": true
+          }
+        ]
+      }
     },
     {
       "id": "wellbeing",
@@ -620,7 +686,8 @@
   ],
   "batteryCriticalNotificationType": 1,
   "batteryScaleToChargeLimit": false,
-  "acProfileName": "1",
+  "acProfileName": "2",
   "batteryProfileName": "0",
-  "displayNameMode": "model"
+  "displayNameMode": "model",
+  "motionDuration": 0
 }

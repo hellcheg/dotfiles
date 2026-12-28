@@ -274,6 +274,10 @@ spawn-at-startup "waybar"
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
 
+
+// Spawn video links watcher
+spawn-at-startup "sh" "-c" "wl-paste --type text --watch ~/.config/scripts/mpv-watch.sh"
+
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
     // skip-at-startup
@@ -629,7 +633,7 @@ binds {
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
 
-    Print { screenshot; }
+    Mod+Shift+S { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 
@@ -650,12 +654,12 @@ binds {
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
-    Mod+Shift+V { spawn "~/.config/scripts/videos.sh"; }
 
-    Mod+B { spawn "kitty" "--app-id=tui-float" "bluetui"; }
-    Mod+Escape { spawn "kitty" "--app-id=tui-float" "btop"; }
-
-    Mod+P { spawn "keepassxc"; }
+    Mod+B hotkey-overlay-title="Bluetui" { spawn "kitty" "--app-id=tui-float" "bluetui"; }
+    Mod+Escape hotkey-overlay-title="btop" { spawn "kitty" "--app-id=tui-float" "btop"; }
+    Mod+Shift+V hotkey-overlay-title="Найти все видео" { spawn "~/.config/scripts/videos.sh"; }
+    Mod+P hotkey-overlay-title="Keepass" { spawn "keepassxc"; }
+    // Mod+Ctrl+Shift+V { spawn "sh" "-c" "url=$(wl-paste) && notify-send 'MPV' \"Запуск: $url\" && mpv \"$url\""; }
 }
 
 gestures {
