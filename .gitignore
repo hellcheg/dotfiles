@@ -16,12 +16,12 @@
 # Универсальные переменные и локальная история/состояние
 **/fish/fish_variables
 **/fish/fish_history
+**/fish/fisher_records
 
 # Игнорируем скачанные файлы плагинов, но ОСТАВЛЯЕМ fish_plugins и сам fisher.
 # Важно: в git нельзя раз-игнорировать файл внутри полностью проигнорированной папки,
 # поэтому игнорируем содержимое через /*, а не саму папку.
 **/fish/functions/*
-!**/fish/functions/fisher.fish
 # Раскомментируй и добавь свои функции, если они есть:
 # !**/fish/functions/my_custom_func.fish
 
@@ -30,7 +30,6 @@
 # !**/fish/conf.d/custom.fish
 
 **/fish/completions/*
-!**/fish/completions/fisher.fish
 
 # ==========================================
 # Neovim (LazyVim)
