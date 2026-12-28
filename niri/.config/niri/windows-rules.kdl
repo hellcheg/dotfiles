@@ -1,0 +1,93 @@
+// Правила окон (Window rules) позволяют настраивать поведение отдельных приложений.
+// Документация: https://niri-wm.github.io/niri/Configuration:-Window-Rules
+
+// 1. Обход бага при запуске терминала WezTerm
+window-rule {
+    // Точное совпадение по app-id (регулярное выражение)
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    // Пустая ширина колонки по умолчанию: заставляет WezTerm корректно определить стартовый размер
+    default-column-width {}
+}
+
+// 2. Режим «Картинка в картинке» (PiP) в Firefox
+window-rule {
+    // Сработает и для обычного Firefox ("firefox"), и для Flatpak ("org.mozilla.firefox"),
+    // но только если заголовок окна строго "Picture-in-Picture"
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    // Открывать окно сразу в плавающем режиме (поверх тайлинга)
+    open-floating true
+}
+
+// 3. Скрытие менеджеров паролей при записи экрана и скриншотах
+window-rule {
+    // Правило сработает для любого из перечисленных приложений (логика ИЛИ)
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+
+    // Полностью заменяет окно черным прямоугольником при демонстрации экрана и любых скриншотах
+    block-out-from "screen-capture"
+    // Альтернатива: block-out-from "screencast" — скроет только от записи/демонстрации экрана,
+    // но позволит делать скриншоты сторонними утилитами.
+}
+
+// 4. Клиент AmneziaVPN
+window-rule {
+    // Совпадение по части имени приложения
+    match app-id=r#"AmneziaVPN"#
+    // Открывать в плавающем окне
+    open-floating true
+}
+
+// 5. Клиент Sota Connect
+window-rule {
+    // Строгое совпадение по идентификатору приложения
+    match app-id=r#"^org\.interhive\.sota\.connect$"#
+    // Открывать в плавающем окне
+    open-floating true
+}
+
+// 6. Файловый менеджер Nautilus (Файлы)
+window-rule {
+    // Совпадение по app-id Nautilus
+    match app-id=r#"org\.gnome\.Nautilus"#
+    // Открывать в плавающем окне вместо встраивания в колонку тайлинга
+    open-floating true
+}
+
+// 7. Глобальное оформление для ВСЕХ окон (так как нет директивы match)
+window-rule {
+    // Скругление углов окна и рамки на 10 логических пикселей
+    geometry-corner-radius 10
+    // Обрезать содержимое самого окна и его встроенные тени строго по заданному радиусу скругления
+    clip-to-geometry true
+    // Рисовать рамку/кольцо фокуса только по контуру окна, а не сплошной заливкой под ним
+    // (полезно для полупрозрачных окон, чтобы рамка не просвечивала через фон)
+    draw-border-with-background false
+}
+
+// 8. Правило для кастомных консольных (TUI) утилит
+window-rule {
+    // Сработает для терминалов, запущенных со специальным классом/app-id "tui-float"
+    // (например, при запуске через бинд: spawn "foot" "--app-id=tui-float" ...)
+    match app-id="^tui-float$"
+    // Открывать такие утилиты в плавающем окне
+    open-floating true
+}
+
+// 9. MPV
+window-rule {
+    match app-id="^mpv$"
+    open-floating true
+    // Пример: прижать в нижний правый угол с отступом 20px (для PiP)
+    // default-floating-position x=20 y=20 relative-to="bottom-right"
+}
+
+// 10. Настройки DMS
+window-rule {
+    match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
+    open-floating true
+}
+window-rule {
+    match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
+    opacity 1.00
+}

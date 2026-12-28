@@ -1,0 +1,3 @@
+// Spawn video links watcher
+spawn-at-startup "sh" "-c" "wl-paste --type text --watch ~/.config/scripts/mpv-watch.sh"
+
